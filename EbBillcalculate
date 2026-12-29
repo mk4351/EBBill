@@ -1,0 +1,64 @@
+import java.util.InputMismatchException;
+import java.util.Scanner;
+import java.io.*;
+
+public class ElectricityBillCalculator {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            System.out.println("ELECTRICITY BILL CALCULATOR");
+
+            System.out.print("Enter Customer Name: ");
+            String name = sc.nextLine();
+
+            System.out.print("Enter Customer ID: ");
+            String id = sc.nextLine();
+
+            System.out.print("Enter Electricity Units: ");
+            int units = sc.nextInt();
+
+            if (units < 0) {
+                System.out.println("Invalid Units!");
+            } else {
+
+                double bill;
+
+                if (units <= 100) {
+                    bill = units * 2;
+                } else if (units <= 200) {
+                    bill = units * 3;
+                } else {
+                    bill = units * 5;
+                }
+
+                System.out.println("\n--- ELECTRICITY BILL ---");
+                System.out.println("Customer Name: " + name);
+                System.out.println("Customer ID: " + id);
+                System.out.println("Units: " + units);
+                System.out.println("Total Bill: Rs." + bill);
+
+                FileWriter fw = new FileWriter("bill.txt", true);
+
+                fw.write("Name: " + name + "\n");
+                fw.write("Customer ID: " + id + "\n");
+                fw.write("Units: " + units + "\n");
+                fw.write("Bill: Rs." + bill + "\n");
+                fw.write("----------------------\n");
+
+                fw.close();
+
+                System.out.println("Bill Saved Successfully!");
+            }
+
+        } catch (InputMismatchException e) {
+            System.out.println("Please Enter Valid Numbers!");
+        } catch (IOException e) {
+            System.out.println("File Error!");
+        }
+
+        sc.close();
+    }
+}
